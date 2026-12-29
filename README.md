@@ -1,12 +1,12 @@
 # ForeScale Code Snapshot
 
-This repository accompanies the manuscript **“D2STNet and ForeScale: A Decomposition-Based Forecasting Model within a Budget-Aware Auto-Scaling Framework.”** D2STNet is the proposed forecasting architecture; ForeScale is the replay-based system framework that uses its forecasts with a separately trained Double DQN controller. This repository is a versioned snapshot of model implementations and replay-simulation/controller code.
+This repository accompanies the manuscript **“Vela: A Budget-Aware Predictive Auto-Scaling Model for MCP-Associated Workloads.”** Vela is presented as one named method for the prediction and budget-aware control task. Its forecasting network and Double DQN controller are trained in separate stages. This repository is a versioned snapshot of model implementations and replay-simulation/controller code.
 
 ## Scope
 
 Included:
 
-- `models/D2STNet.py` — the proposed **D2STNet** forecasting architecture, used as the forecasting component of **ForeScale**.
+- `models/D2STNet.py` — source file containing the forecasting network used by Vela. The filename is retained to match the archived code; the paper presents the complete method under the name Vela.
 - `models/PatchTST.py`, `models/TimeXer.py`, and `models/Autoformer.py` — forecasting baselines reported in the manuscript's forecasting comparison.
 - Related background or legacy model implementations: AdaDecompTST, TimesNet, iTransformer, DLinear, Informer, TemporalFusionTransformer, MICN, SST, and GRU.
 - Shared neural network layers in `layers/` and `utils/masking.py`.
@@ -23,7 +23,7 @@ Consequently, this repository is **not a self-contained one-click reproduction p
 ## Important code-status notes
 
 - The `models/D2STNet.py` file is the current local source snapshot. The mapping between this source revision and all historical checkpoints used to produce recorded predictions has not been fully verified.
-- D2STNet is proposed as a forecasting architecture with patch embedding, trend--seasonal decomposition, frequency-guided two-dimensional seasonal processing, multi-scale trend encoding, global temporal processing, and learned fusion. In the current `models/D2STNet.py`, however, the residual input computed in the main model is algebraically zero up to numerical rounding; a biased encoder may still produce a non-zero output. The reported auto-scaling results do not isolate the causal contribution of D2STNet or independently validate each branch.
+- The forecasting network in the current `models/D2STNet.py` uses patch embedding, trend--seasonal decomposition, frequency-guided two-dimensional seasonal processing, multi-scale trend encoding, global temporal processing, and learned fusion. Its residual input is algebraically zero up to numerical rounding; a biased encoder may still produce a non-zero output. The reported auto-scaling results do not isolate the causal contribution of the forecasting network or independently validate each branch.
 - Although `layers/RevIN.py` is supplied as a shared layer (it is used by `models/SST.py`), the current `models/D2STNet.py` does not import or call RevIN.
 - The simulation changes normalized CPU/memory capacity variables in a replay environment. It does **not** execute real OS quotas, replica changes, or a Kubernetes/MCP deployment. Labels such as “K8s HPA” in the code refer to a simulated baseline policy, not a live cluster experiment.
 - `fair_benchmark.py` loads `unified_fair_experiment_formal24h.py` and expects the data and cache paths above. It also inherits historical model imports that are not all used in the manuscript's main comparison.

@@ -21,7 +21,7 @@ Shared layers and baseline model implementations follow the TSLib structure and/
 
 ## D2STNet and AdaDecompTST
 
-`models/D2STNet.py` is the project implementation of the D2STNet forecasting architecture proposed in the present manuscript. `models/AdaDecompTST.py` is a separate local project implementation. The folder named `D2STNet_release` in the original working directory is a different snapshot and is not part of this repository. Its README uses a separate “research and review purposes only” statement, and its D2STNet source differs from `models/D2STNet.py`; the two versions should not be mixed when documenting experimental provenance.
+`models/D2STNet.py` is the source file for the forecasting network used by Vela; its filename is retained for code-history and import compatibility. The paper presents the complete method under the name Vela. `models/AdaDecompTST.py` is a separate local project implementation. The folder named `D2STNet_release` in the original working directory is a different snapshot and is not part of this repository. Its README uses a separate “research and review purposes only” statement, and its D2STNet source differs from `models/D2STNet.py`; the two versions should not be mixed when documenting experimental provenance.
 
 ## Project-specific controller and simulation code
 
